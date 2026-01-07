@@ -1,0 +1,74 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Train {
+    int number;
+    string name;
+    string arrival;
+    string departure;
+    int seats;
+};
+
+int main() {
+    Train trains[3] = {
+        {101, "Express A", "10:00 AM", "10:30 AM", 50},
+        {102, "Express B", "11:00 AM", "11:30 AM", 40},
+        {103, "Express C", "12:00 PM", "12:30 PM", 60}
+    };
+
+    int choice, trainNo;
+    bool running = true;
+
+    while (running) {
+        cout << "\n====== Railway Ticket Booking ======\n";
+        cout << "1. View Train Schedule\n";
+        cout << "2. Book Ticket\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "\n--- Train Schedule ---\n";
+                for (int i = 0; i < 3; i++) {
+                    cout << "Train No: " << trains[i].number
+                         << ", Name: " << trains[i].name
+                         << ", Arrival: " << trains[i].arrival
+                         << ", Departure: " << trains[i].departure
+                         << ", Seats Left: " << trains[i].seats << endl;
+                }
+                break;
+
+            case 2:
+                cout << "Enter Train No to book ticket: ";
+                cin >> trainNo;
+                for (int i = 0; i < 3; i++) {
+                    if (trains[i].number == trainNo) {
+                        if (trains[i].seats > 0) {
+                            trains[i].seats--;
+                            cout << "Ticket booked successfully for " 
+                                 << trains[i].name << "! Seats left: "
+                                 << trains[i].seats << endl;
+                        } else {
+                            cout << "Sorry, no seats available!\n";
+                        }
+                        break;
+                    }
+                    if (i == 2) {
+                        cout << "Invalid Train Number!\n";
+                    }
+                }
+                break;
+
+            case 3:
+                running = false;
+                cout << "Thank you for using the Railway Booking System.\n";
+                break;
+
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    }
+    return 0;
+}
